@@ -2166,6 +2166,10 @@ a {
     display: none;
   }
 
+  .panorama-content--top {
+    padding-top: clamp(12px, 2.4dvh, 24px);
+  }
+
   .hero-layout {
     flex-direction: column;
     align-items: flex-start;
@@ -2205,12 +2209,22 @@ a {
 
   .about-layout {
     flex-direction: column;
-    gap: 28px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: clamp(20px, 3dvh, 32px);
+    padding-bottom: 12px;
+  }
+
+  .about-container {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 640px;
+    gap: clamp(14px, 2.2dvh, 24px);
   }
 
   .about-photo-frame {
-    width: min(82vw, 320px);
-    padding: 20px;
+    width: min(82vw, clamp(240px, 42dvh, 360px));
+    padding: 18px;
   }
 
   .experience-layout {
@@ -2325,6 +2339,10 @@ a {
     letter-spacing: 0.035em;
   }
 
+  .panorama-content--top {
+    padding-top: clamp(6px, 1.6dvh, 16px);
+  }
+
   .hero-layout {
     width: 100%;
     align-items: stretch;
@@ -2403,6 +2421,38 @@ a {
     gap: 2.5px;
   }
 
+  .about-layout {
+    width: 100%;
+    align-items: stretch;
+    gap: clamp(14px, 2.6dvh, 24px);
+    padding-bottom: 4px;
+  }
+
+  .about-container {
+    max-width: none;
+    gap: clamp(10px, 1.8dvh, 16px);
+  }
+
+  .about-lead {
+    font-size: clamp(20.5px, 5.7vw, 25px);
+    line-height: 1.28;
+    letter-spacing: 0;
+    text-wrap: pretty;
+  }
+
+  .about-body {
+    font-size: clamp(14.5px, 3.8vw, 15.5px);
+    line-height: 1.56;
+    max-width: none;
+    text-wrap: pretty;
+  }
+
+  .about-photo-frame {
+    width: min(100%, clamp(200px, 42dvh, 360px));
+    padding: clamp(12px, 4vw, 18px);
+    margin-inline: auto;
+  }
+
   .metro-nav-items {
     gap: 16px;
     padding-right: 28px;
@@ -2426,7 +2476,29 @@ a {
   }
 }
 
-/* Landscape mobile phones (wide but short viewport): restore compact 2-column Hero */
+/* Compact short mobile viewports (e.g., iPhone SE 375x667): fit full About bio + portrait above fold */
+@media (max-width: 600px) and (max-height: 700px) {
+  .about-layout {
+    gap: 14px;
+  }
+
+  .about-lead {
+    font-size: clamp(19.5px, 5.3vw, 22px);
+    line-height: 1.24;
+  }
+
+  .about-body {
+    font-size: 14px;
+    line-height: 1.48;
+  }
+
+  .about-photo-frame {
+    width: min(100%, 244px);
+    padding: 12px;
+  }
+}
+
+/* Landscape mobile phones (wide but short viewport): restore compact 2-column layouts */
 @media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
   :root {
     --header-height: calc(54px + env(safe-area-inset-top, 0px));
@@ -2436,6 +2508,10 @@ a {
 
   .metro-title-slot {
     top: 8px;
+  }
+
+  .panorama-content--top {
+    padding-top: 6px;
   }
 
   .hero-layout {
@@ -2499,6 +2575,38 @@ a {
 
   .hero-mosaic-wrap {
     width: min(36vw, 62dvh);
+    margin-inline: 0;
+  }
+
+  .about-layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding-bottom: 4px;
+    margin-block: auto;
+  }
+
+  .about-container {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 560px;
+    gap: 12px;
+  }
+
+  .about-lead {
+    font-size: clamp(19px, 3vw, 24px);
+    line-height: 1.26;
+  }
+
+  .about-body {
+    font-size: 13.5px;
+    line-height: 1.48;
+  }
+
+  .about-photo-frame {
+    width: min(32vw, 60dvh);
+    padding: 12px;
     margin-inline: 0;
   }
 }
