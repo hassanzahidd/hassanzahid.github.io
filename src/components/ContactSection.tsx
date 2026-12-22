@@ -74,7 +74,12 @@ export const ContactSection: React.FC = () => {
             {CONTACT_DATA.promptLines.map((line, index) => (
               <React.Fragment key={line}>
                 {line}
-                {index < CONTACT_DATA.promptLines.length - 1 && <br />}
+                {index < CONTACT_DATA.promptLines.length - 1 && (
+                  <>
+                    {' '}
+                    <br className="contact-prompt-br" />
+                  </>
+                )}
               </React.Fragment>
             ))}
           </p>

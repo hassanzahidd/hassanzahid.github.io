@@ -2229,22 +2229,47 @@ a {
 
   .experience-layout {
     flex-direction: column;
-    gap: 28px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0;
+    padding-bottom: 12px;
+  }
+
+  .experience-list {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 680px;
+    gap: clamp(20px, 2.8dvh, 28px);
   }
 
   .exp-tile-grid-wrap {
-    width: min(88vw, 360px);
-    margin-top: 0;
+    display: none;
   }
 
   .certifications-layout {
     flex-direction: column;
-    gap: 28px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: clamp(20px, 3dvh, 32px);
+    padding-bottom: 12px;
+  }
+
+  .certifications-list {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 680px;
+    gap: clamp(16px, 2.4dvh, 26px);
   }
 
   .cert-stack-wrap {
-    width: min(64vw, 240px);
+    width: min(64vw, clamp(170px, 28dvh, 260px));
     margin-right: 0;
+  }
+
+  .certification-link,
+  .certification-title-link {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .projects-split {
@@ -2266,7 +2291,21 @@ a {
     min-height: 360px;
   }
 
+  #contact.metro-page-layer {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+  }
+
+  #contact.metro-page-layer::-webkit-scrollbar {
+    display: none;
+  }
+
   .contact-content-wrap {
+    flex: 0 0 auto;
+    overflow: visible;
     width: 100%;
     max-width: 100%;
     padding-right: 0;
@@ -2274,22 +2313,55 @@ a {
 
   .contact-layout {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: clamp(16px, 2.4dvh, 24px);
   }
 
   .contact-prompt {
     padding-top: 0;
   }
 
+  .contact-form {
+    max-width: 560px;
+    gap: 14px;
+  }
+
+  .contact-input,
+  .contact-textarea {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+
+  .contact-input {
+    min-height: 44px;
+  }
+
+  .contact-textarea {
+    min-height: clamp(112px, 16dvh, 152px);
+    resize: none;
+  }
+
+  .contact-submit {
+    min-height: 44px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   .contact-art-panel {
     position: relative;
     top: 0;
     right: auto;
+    flex: 0 0 auto;
     width: 100%;
+    max-width: 560px;
     height: auto;
-    min-height: 150px;
-    margin-top: 24px;
+    min-height: 0;
+    margin-top: clamp(18px, 2.6dvh, 26px);
+    margin-bottom: 6px;
     padding: 0;
+  }
+
+  .panorama-shell.is-contact-active .metro-bottom-nav {
+    background: linear-gradient(to top, #000000 82%, rgba(0, 0, 0, 0));
   }
 
   .metro-bottom-nav {
@@ -2453,6 +2525,180 @@ a {
     margin-inline: auto;
   }
 
+  .experience-layout {
+    width: 100%;
+    align-items: stretch;
+    padding-bottom: 8px;
+  }
+
+  .experience-list {
+    max-width: none;
+    gap: clamp(18px, 2.8dvh, 26px);
+  }
+
+  .experience-role-header--primary {
+    margin-bottom: clamp(12px, 1.8dvh, 16px);
+  }
+
+  .experience-role-header--secondary {
+    margin-bottom: 8px;
+  }
+
+  .experience-role-line {
+    gap: 4px 10px;
+  }
+
+  .experience-role--primary {
+    font-size: clamp(23px, 6.2vw, 28px);
+    line-height: 1.15;
+  }
+
+  .experience-role--secondary {
+    font-size: clamp(19px, 5.2vw, 22px);
+    line-height: 1.2;
+  }
+
+  .experience-meta,
+  .experience-inline-date {
+    font-size: clamp(12.5px, 3.3vw, 13.5px);
+  }
+
+  .experience-projects {
+    gap: clamp(14px, 2.2dvh, 20px);
+  }
+
+  .experience-project {
+    gap: 4px;
+  }
+
+  .experience-project-header {
+    gap: 4px 10px;
+  }
+
+  .experience-project-name {
+    font-size: clamp(18.5px, 5vw, 21px);
+  }
+
+  .experience-project-desc {
+    font-size: clamp(14px, 3.7vw, 15px);
+    line-height: 1.48;
+    text-wrap: pretty;
+  }
+
+  .experience-project-tags {
+    font-size: clamp(12.5px, 3.3vw, 13.5px);
+    margin-top: 2px;
+  }
+
+  .experience-bullets {
+    gap: 8px;
+  }
+
+  .experience-bullet {
+    padding-left: 16px;
+    font-size: clamp(14px, 3.7vw, 15px);
+    line-height: 1.48;
+    text-wrap: pretty;
+  }
+
+  .certifications-layout {
+    width: 100%;
+    align-items: stretch;
+    gap: clamp(14px, 2.4dvh, 24px);
+    padding-bottom: 4px;
+  }
+
+  .certifications-list {
+    max-width: none;
+    gap: clamp(13px, 2.1dvh, 20px);
+  }
+
+  .certification-item {
+    gap: 2px;
+  }
+
+  .certification-issuer-row {
+    gap: 8px;
+  }
+
+  .certification-issuer {
+    font-size: clamp(12.5px, 3.4vw, 14px);
+    line-height: 1.3;
+  }
+
+  .certification-link {
+    font-size: clamp(11px, 3vw, 12px);
+  }
+
+  .certification-title {
+    font-size: clamp(18px, 4.9vw, 21px);
+    line-height: 1.24;
+    text-wrap: pretty;
+  }
+
+  .certification-date {
+    font-size: clamp(12.5px, 3.3vw, 13.5px);
+    line-height: 1.3;
+  }
+
+  .cert-stack-wrap {
+    width: min(68%, clamp(160px, 28dvh, 256px));
+    margin-inline: auto;
+    pointer-events: none;
+  }
+
+  .contact-layout {
+    gap: clamp(14px, 2dvh, 18px);
+  }
+
+  .contact-prompt {
+    font-size: clamp(20px, 5.5vw, 24px);
+    line-height: 1.28;
+    text-wrap: pretty;
+  }
+
+  .contact-prompt-br {
+    display: none;
+  }
+
+  .contact-form {
+    max-width: none;
+    gap: clamp(11px, 1.6dvh, 14px);
+  }
+
+  .contact-field {
+    gap: 4px;
+  }
+
+  .contact-label {
+    font-size: 13px;
+  }
+
+  .contact-textarea {
+    min-height: clamp(104px, 14.5dvh, 136px);
+  }
+
+  .contact-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .contact-submit {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+    padding: 11px 24px;
+    font-weight: 600;
+  }
+
+  .contact-art-panel {
+    max-width: none;
+    margin-top: clamp(16px, 2.4dvh, 24px);
+    margin-bottom: 4px;
+  }
+
   .metro-nav-items {
     gap: 16px;
     padding-right: 28px;
@@ -2495,6 +2741,103 @@ a {
   .about-photo-frame {
     width: min(100%, 244px);
     padding: 12px;
+  }
+
+  .experience-list {
+    gap: 14px;
+  }
+
+  .experience-role-header--primary {
+    margin-bottom: 10px;
+  }
+
+  .experience-role--primary {
+    font-size: clamp(21px, 5.8vw, 24px);
+  }
+
+  .experience-role--secondary {
+    font-size: clamp(17.5px, 4.8vw, 20px);
+  }
+
+  .experience-projects {
+    gap: 11px;
+  }
+
+  .experience-project-name {
+    font-size: 17.5px;
+  }
+
+  .experience-project-desc,
+  .experience-bullet {
+    font-size: 13.5px;
+    line-height: 1.42;
+  }
+
+  .experience-project-tags,
+  .experience-meta,
+  .experience-inline-date {
+    font-size: 12px;
+  }
+
+  .experience-bullets {
+    gap: 6px;
+  }
+
+  .certifications-layout {
+    gap: 12px;
+  }
+
+  .certifications-list {
+    gap: 10px;
+  }
+
+  .certification-issuer {
+    font-size: 12px;
+  }
+
+  .certification-title {
+    font-size: clamp(16.5px, 4.5vw, 18.5px);
+    line-height: 1.2;
+  }
+
+  .certification-date {
+    font-size: 12px;
+  }
+
+  .cert-stack-wrap {
+    width: min(52%, 172px);
+  }
+
+  .contact-layout {
+    gap: 10px;
+  }
+
+  .contact-prompt {
+    font-size: clamp(18.5px, 5vw, 21px);
+    line-height: 1.24;
+  }
+
+  .contact-form {
+    gap: 9px;
+  }
+
+  .contact-input {
+    min-height: 40px;
+    padding: 8px 10px;
+  }
+
+  .contact-textarea {
+    min-height: 82px;
+    padding: 8px 10px;
+  }
+
+  .contact-submit {
+    min-height: 42px;
+    padding: 9px 20px;
+  }
+
+  .contact-art-panel {
+    margin-top: 12px;
   }
 }
 
@@ -2609,6 +2952,189 @@ a {
     padding: 12px;
     margin-inline: 0;
   }
+
+  .experience-layout {
+    padding-bottom: 4px;
+    margin-block: auto;
+  }
+
+  .experience-list {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    align-items: start;
+    gap: 24px;
+    max-width: none;
+  }
+
+  .experience-role-header--primary {
+    margin-bottom: 8px;
+  }
+
+  .experience-role-header--secondary {
+    margin-bottom: 8px;
+  }
+
+  .experience-role--primary {
+    font-size: clamp(19px, 2.8vw, 24px);
+  }
+
+  .experience-role--secondary {
+    font-size: clamp(17px, 2.4vw, 20px);
+  }
+
+  .experience-meta,
+  .experience-inline-date,
+  .experience-project-tags {
+    font-size: 11.5px;
+  }
+
+  .experience-projects {
+    gap: 10px;
+  }
+
+  .experience-project {
+    gap: 2px;
+  }
+
+  .experience-project-name {
+    font-size: 16px;
+  }
+
+  .experience-project-desc,
+  .experience-bullet {
+    font-size: 12.5px;
+    line-height: 1.38;
+  }
+
+  .experience-bullets {
+    gap: 6px;
+  }
+
+  .certifications-layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding-bottom: 4px;
+    margin-block: auto;
+  }
+
+  .certifications-list {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 580px;
+    gap: 10px;
+  }
+
+  .certification-item {
+    gap: 1px;
+  }
+
+  .certification-issuer {
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+
+  .certification-link {
+    font-size: 10.5px;
+  }
+
+  .certification-title {
+    font-size: clamp(15px, 2.3vw, 18px);
+    line-height: 1.2;
+  }
+
+  .certification-date {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  .cert-stack-wrap {
+    width: min(24vw, 48dvh);
+    margin-inline: 0;
+  }
+
+  #contact.metro-page-layer {
+    overflow: visible;
+  }
+
+  .contact-content-wrap {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    width: calc(68vw - var(--pane-pad-x));
+    max-width: calc(68vw - var(--pane-pad-x));
+    padding-right: 20px;
+  }
+
+  .contact-layout {
+    grid-template-columns: minmax(150px, 0.72fr) minmax(240px, 1.28fr);
+    align-items: start;
+    gap: 20px;
+    margin-block: auto;
+  }
+
+  .contact-prompt {
+    font-size: clamp(18px, 2.8vw, 23px);
+    line-height: 1.26;
+    padding-top: 8px;
+    text-wrap: pretty;
+  }
+
+  .contact-prompt-br {
+    display: none;
+  }
+
+  .contact-form {
+    gap: 8px;
+    max-width: none;
+  }
+
+  .contact-field {
+    gap: 3px;
+  }
+
+  .contact-label {
+    font-size: 12px;
+  }
+
+  .contact-input {
+    min-height: 34px;
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .contact-textarea {
+    min-height: 62px;
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .contact-actions {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 2px;
+  }
+
+  .contact-submit {
+    width: auto;
+    min-height: 36px;
+    padding: 7px 20px;
+    font-size: 14px;
+  }
+
+  .contact-art-panel {
+    position: absolute;
+    top: calc(var(--header-height) * -1);
+    right: 0;
+    width: 32vw;
+    max-width: none;
+    height: 100dvh;
+    margin: 0;
+  }
+
+  .panorama-shell.is-contact-active .metro-bottom-nav {
+    background: transparent;
+  }
 }
 
 @media (hover: none) {
@@ -2637,6 +3163,24 @@ a {
   .metro-tile--gray:hover .metro-tile__icon,
   .metro-tile--green:hover .metro-tile__icon {
     transform: translateZ(16px);
+  }
+
+  .certification-link:hover,
+  .certification-item:hover .certification-link {
+    color: var(--metro-fg-muted);
+  }
+
+  .certification-link:active,
+  .certification-title-link:active {
+    color: var(--metro-green-accent);
+  }
+
+  .contact-submit:hover {
+    background: var(--metro-green-tile);
+  }
+
+  .contact-submit:active {
+    background: var(--metro-green-tile-hover);
   }
 }
 
