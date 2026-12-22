@@ -2137,28 +2137,70 @@ a {
 
 @media (max-width: 960px) {
   :root {
-    --peek-width: 56px;
+    --peek-width: 68px;
     --pane-pad-x: 24px;
-    --title-left: 16px;
-    --header-height: 78px;
-    --title-size: clamp(36px, 9vw, 62px);
+    --title-left: 24px;
+    --header-height: calc(74px + env(safe-area-inset-top, 0px));
+    --title-size: clamp(36px, 8.5vw, 58px);
+  }
+
+  .metro-title-slot {
+    top: calc(env(safe-area-inset-top, 0px) + clamp(10px, 1.6dvh, 16px));
+  }
+
+  .metro-page-layer {
+    padding: 0 var(--pane-pad-x)
+      calc(var(--bottom-bar-h) + env(safe-area-inset-bottom, 0px) + 8px) var(--pane-pad-x);
+  }
+
+  .panorama-content {
+    justify-content: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+  }
+
+  .panorama-content::-webkit-scrollbar {
+    display: none;
   }
 
   .hero-layout {
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    gap: 28px;
-    padding-top: 12px;
+    gap: clamp(20px, 3dvh, 32px);
+    padding-top: clamp(8px, 2dvh, 20px);
+    padding-bottom: 12px;
   }
 
-  .hero-mosaic-wrap {
-    width: min(82vw, 340px);
-    margin-right: 0;
+  .hero-left {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .hero-role-row {
+    margin-bottom: clamp(14px, 2.2dvh, 24px);
   }
 
   .hero-role-title {
     white-space: normal;
+  }
+
+  .hero-tagline {
+    margin-bottom: clamp(20px, 3dvh, 32px);
+  }
+
+  .hero-mosaic-wrap {
+    width: min(82vw, clamp(260px, 42dvh, 380px));
+    margin-right: 0;
+  }
+
+  .metro-tile {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .about-layout {
@@ -2236,17 +2278,257 @@ a {
     padding: 0;
   }
 
+  .metro-bottom-nav {
+    left: 0;
+    right: 0;
+    height: calc(var(--bottom-bar-h) + env(safe-area-inset-bottom, 0px));
+    padding: 0 var(--pane-pad-x) env(safe-area-inset-bottom, 0px) var(--pane-pad-x);
+    background: linear-gradient(to top, #000000 80%, rgba(0, 0, 0, 0));
+  }
+
+  .metro-nav-items {
+    width: 100%;
+    gap: 18px;
+  }
+
+  .metro-nav-btn {
+    padding: 10px 0;
+    font-size: 13px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .metro-nav-btn::after {
+    bottom: 6px;
+  }
+
   .metro-scroll-cue {
     display: none;
   }
+}
 
-  .panorama-content {
-    overflow-y: auto;
-    scrollbar-width: none;
+/* Mobile Phone Start Screen & Pivot Chrome Optimization */
+@media (max-width: 600px) {
+  :root {
+    --pane-pad-x: 20px;
+    --title-left: 20px;
+    --header-height: calc(clamp(58px, 8.2dvh, 72px) + env(safe-area-inset-top, 0px));
+    --title-size: clamp(32px, 9.2vw, 44px);
+    --bottom-bar-h: 46px;
   }
 
-  .panorama-content::-webkit-scrollbar {
+  .metro-title-slot {
+    top: calc(env(safe-area-inset-top, 0px) + clamp(10px, 1.6dvh, 14px));
+  }
+
+  .panorama-title {
+    letter-spacing: 0.035em;
+  }
+
+  .hero-layout {
+    width: 100%;
+    align-items: stretch;
+    gap: clamp(14px, 2.5dvh, 24px);
+    padding-top: clamp(6px, 1.6dvh, 16px);
+    padding-bottom: 4px;
+  }
+
+  .hero-left {
+    max-width: none;
+  }
+
+  .hero-role-row {
+    gap: 14px;
+    margin-bottom: clamp(10px, 1.6dvh, 16px);
+  }
+
+  .hero-android-icon {
+    width: clamp(38px, 11vw, 46px);
+  }
+
+  .hero-role-title {
+    font-size: clamp(20px, 5.7vw, 26px);
+    line-height: 1.15;
+    letter-spacing: 0;
+  }
+
+  .hero-tagline {
+    font-size: clamp(14.5px, 3.85vw, 16px);
+    line-height: 1.48;
+    text-wrap: pretty;
+    margin-bottom: clamp(16px, 2.5dvh, 24px);
+  }
+
+  .hero-tagline-br {
     display: none;
+  }
+
+  .hero-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+
+  .hero-tiles > .metro-stagger {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .metro-tile {
+    width: 100%;
+    height: clamp(112px, 17.5dvh, 166px);
+    padding: 14px;
+  }
+
+  .metro-tile__icon {
+    width: clamp(40px, 11vw, 52px);
+    height: clamp(40px, 11vw, 52px);
+    margin-bottom: 16px;
+  }
+
+  .metro-tile__label {
+    left: 12px;
+    bottom: 10px;
+    font-size: clamp(14px, 3.8vw, 16px);
+  }
+
+  .hero-mosaic-wrap {
+    width: min(100%, clamp(210px, 42dvh, 380px));
+    margin-inline: auto;
+    pointer-events: none;
+  }
+
+  .hero-mosaic-grid {
+    gap: 2.5px;
+  }
+
+  .metro-nav-items {
+    gap: 16px;
+    padding-right: 28px;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000000 0%,
+      #000000 calc(100% - 28px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000000 0%,
+      #000000 calc(100% - 28px),
+      transparent 100%
+    );
+  }
+
+  .metro-nav-btn {
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+  }
+}
+
+/* Landscape mobile phones (wide but short viewport): restore compact 2-column Hero */
+@media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --header-height: calc(54px + env(safe-area-inset-top, 0px));
+    --title-size: clamp(28px, 5.2vw, 40px);
+    --bottom-bar-h: 38px;
+  }
+
+  .metro-title-slot {
+    top: 8px;
+  }
+
+  .hero-layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    margin-block: auto;
+  }
+
+  .hero-left {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .hero-role-row {
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .hero-android-icon {
+    width: 36px;
+  }
+
+  .hero-role-title {
+    font-size: clamp(18px, 3vw, 24px);
+    line-height: 1.15;
+  }
+
+  .hero-tagline {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
+
+  .hero-tiles {
+    display: flex;
+    gap: 10px;
+    width: auto;
+  }
+
+  .metro-tile {
+    width: clamp(104px, 16vw, 132px);
+    height: clamp(94px, 24dvh, 118px);
+    padding: 12px;
+  }
+
+  .metro-tile__icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 14px;
+  }
+
+  .metro-tile__label {
+    left: 10px;
+    bottom: 8px;
+    font-size: 13px;
+  }
+
+  .hero-mosaic-wrap {
+    width: min(36vw, 62dvh);
+    margin-inline: 0;
+  }
+}
+
+@media (hover: none) {
+  .metro-tile:hover {
+    outline-color: transparent;
+  }
+
+  .metro-tile--green:hover {
+    background-color: var(--metro-green-tile);
+  }
+
+  .metro-tile--gray:hover {
+    background-color: var(--metro-gray-tile);
+  }
+
+  .metro-tile--green:active {
+    background-color: var(--metro-green-tile-hover);
+    outline-color: rgba(255, 255, 255, 0.28);
+  }
+
+  .metro-tile--gray:active {
+    background-color: var(--metro-gray-tile-hover);
+    outline-color: rgba(255, 255, 255, 0.28);
+  }
+
+  .metro-tile--gray:hover .metro-tile__icon,
+  .metro-tile--green:hover .metro-tile__icon {
+    transform: translateZ(16px);
   }
 }
 

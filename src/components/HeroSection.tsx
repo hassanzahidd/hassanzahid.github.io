@@ -61,7 +61,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {HERO_DATA.taglineLines.map((line, index) => (
             <React.Fragment key={line}>
               {line}
-              {index < HERO_DATA.taglineLines.length - 1 && <br />}
+              {index < HERO_DATA.taglineLines.length - 1 && (
+                <>
+                  {' '}
+                  <br className="hero-tagline-br" />
+                </>
+              )}
             </React.Fragment>
           ))}
         </p>

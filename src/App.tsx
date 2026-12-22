@@ -44,9 +44,15 @@ export default function App() {
   const wheelResetTimerRef = useRef<number | null>(null);
   const wheelCooldownUntilRef = useRef(0);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const navBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
     activeIndexRef.current = activeIndex;
+    navBtnRefs.current[activeIndex]?.scrollIntoView({
+      behavior: 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    });
   }, [activeIndex]);
 
   useEffect(() => {
@@ -170,6 +176,11 @@ export default function App() {
 
     const handleTouchStart = (e: TouchEvent) => {
       if (e.touches.length !== 1) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('.metro-nav-items')) {
+        touchStartRef.current = null;
+        return;
+      }
       touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     };
 
@@ -235,12 +246,21 @@ export default function App() {
 
   // Exact Title Track geometry: active title flush-left, ONLY next title peeks in on right edge
   const { titleLeft, slotStride } = useMemo(() => {
+    const isPhone = viewportWidth <= 600;
     const isNarrow = viewportWidth <= 960;
-    const left = isNarrow ? 16 : Math.min(24, Math.max(14, viewportWidth * 0.014));
-    const peek = isNarrow ? 56 : Math.min(168, Math.max(86, viewportWidth * 0.105));
+    const left = isPhone
+      ? 20
+      : isNarrow
+        ? 24
+        : Math.min(24, Math.max(14, viewportWidth * 0.014));
+    const peek = isPhone
+      ? Math.round(Math.min(54, Math.max(38, viewportWidth * 0.125)))
+      : isNarrow
+        ? 68
+        : Math.min(168, Math.max(86, viewportWidth * 0.105));
     return {
       titleLeft: left,
-      slotStride: Math.max(280, viewportWidth - peek - left),
+      slotStride: Math.max(260, viewportWidth - peek - left),
     };
   }, [viewportWidth]);
 
@@ -363,6 +383,9 @@ export default function App() {
           {PANORAMA_SECTIONS.map((section, idx) => (
             <button
               key={section.id}
+              ref={(el) => {
+                navBtnRefs.current[idx] = el;
+              }}
               type="button"
               className={`metro-nav-btn ${activeIndex === idx ? 'is-active' : ''}`}
               onClick={() => goToSection(idx)}
