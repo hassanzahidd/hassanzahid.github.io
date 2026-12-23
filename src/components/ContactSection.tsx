@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { CONTACT_DATA, CONTACT_ENDPOINT } from '../data/portfolio';
+import { CONTACT_DATA, CONTACT_ENDPOINT, WEB3FORMS_ACCESS_KEY } from '../data/portfolio';
 import { HandshakeIllustration } from './Icons';
 import { MetroTiltButton } from './MetroTilt';
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type SubmitState =
   | { kind: 'idle' }
@@ -13,13 +15,32 @@ export const ContactSection: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
   const [status, setStatus] = useState<SubmitState>({ kind: 'idle' });
+
+  const clearError = () => {
+    setStatus((prev) => (prev.kind === 'error' ? { kind: 'idle' } : prev));
+  };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (!name.trim() || !email.trim() || !message.trim()) {
+    if (botcheck) {
+      setStatus({ kind: 'sent', message: 'Message sent. Thanks for reaching out!' });
+      return;
+    }
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
       setStatus({ kind: 'error', message: 'Please fill in all fields.' });
+      return;
+    }
+
+    if (!EMAIL_PATTERN.test(trimmedEmail)) {
+      setStatus({ kind: 'error', message: 'Please enter a valid email address.' });
       return;
     }
 
@@ -36,21 +57,34 @@ export const ContactSection: React.FC = () => {
 
     setStatus({ kind: 'submitting' });
     try {
+      const payload: Record<string, string> = {
+        name: trimmedName,
+        email: trimmedEmail,
+        message: trimmedMessage,
+        subject: `New portfolio message from ${trimmedName}`,
+        from_name: 'Hassan Zahid Portfolio',
+      };
+      if (WEB3FORMS_ACCESS_KEY) {
+        payload.access_key = WEB3FORMS_ACCESS_KEY;
+      }
+
       const res = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          message: message.trim(),
-        }),
+        body: JSON.stringify(payload),
       });
-      if (!res.ok) {
-        throw new Error(`Request failed (${res.status})`);
+      const data = (await res.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+      } | null;
+
+      if (!res.ok || (data && data.success === false)) {
+        throw new Error(data?.message || `Request failed (${res.status})`);
       }
+
       setStatus({ kind: 'sent', message: 'Message sent. Thanks for reaching out!' });
       setName('');
       setEmail('');
@@ -85,6 +119,16 @@ export const ContactSection: React.FC = () => {
           </p>
 
           <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            <input
+              type="checkbox"
+              name="botcheck"
+              checked={botcheck}
+              onChange={(e) => setBotcheck(e.target.checked)}
+              style={{ display: 'none' }}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
             <div
               className="contact-field metro-stagger"
               style={{ '--stagger': 1 } as React.CSSProperties}
@@ -98,7 +142,10 @@ export const ContactSection: React.FC = () => {
                 type="text"
                 className="contact-input"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  clearError();
+                }}
                 autoComplete="name"
                 required
               />
@@ -117,7 +164,10 @@ export const ContactSection: React.FC = () => {
                 type="email"
                 className="contact-input"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  clearError();
+                }}
                 autoComplete="email"
                 required
               />
@@ -135,7 +185,10 @@ export const ContactSection: React.FC = () => {
                 name="message"
                 className="contact-textarea"
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
+                onChange={(e) => {
+                  setMessage(e.target.value);
+                  clearError();
+                }}
                 required
               />
             </div>

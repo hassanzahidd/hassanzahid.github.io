@@ -75,11 +75,10 @@ export const PANORAMA_SECTIONS: PanoramaSectionMeta[] = [
 ];
 
 /**
- * Configure your form submission endpoint here when ready
- * (e.g. 'https://formspree.io/f/your-id' or your custom API URL).
- * Leave empty to keep the form in standalone preview mode.
+ * Web3Forms submission endpoint and public access key (delivers form messages to inbox).
  */
-export const CONTACT_ENDPOINT = '';
+export const CONTACT_ENDPOINT = 'https://api.web3forms.com/submit';
+export const WEB3FORMS_ACCESS_KEY = 'c4bdf1c0-1235-4edf-99ed-221c06308d90';
 
 /**
  * Optional path to your downloadable resume PDF (place file in /public/resume.pdf).
